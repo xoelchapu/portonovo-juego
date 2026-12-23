@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portonovo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316384f'/><path d='M6 19h20l-4 6H10z' fill='%23fff'/><path d='M16 5v12h-7z' fill='%23ffd23e'/><path d='M17.5 8v9H23z' fill='%23c9372c'/></svg>">
+  <script type="module" crossorigin src="./assets/index-ih5hH5UM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BmTuWGnU.css">
+</head>
+<body>
+  <canvas id="lienzo"></canvas>
+
+  <div id="hud" hidden>
+    <canvas id="minimapa" width="400" height="400"></canvas>
+    <div id="zona"><div id="calle"></div><div id="barrio"></div></div>
+    <div id="velocimetro" hidden><b>0</b><span>km/h</span></div>
+    <div id="accion" hidden></div>
+    <div id="aviso" hidden></div>
+    <div id="fps" hidden></div>
+  </div>
+
+  <section id="mapa" hidden>
+    <canvas id="mapa-lienzo"></canvas>
+    <aside>
+      <h2>Ir a…</h2>
+      <div id="lista-lugares"></div>
+      <p>Haz clic en un sitio de la lista o en cualquier punto del mapa para aparecer allí. Arrastra para moverte y usa la rueda para acercarte. Los iconos con borde amarillo están sin confirmar. <kbd>M</kbd> cierra el mapa.</p>
+    </aside>
+  </section>
+
+  <section id="pausa" role="dialog" aria-modal="true" aria-labelledby="pausa-titulo" hidden>
+    <h2 id="pausa-titulo">Pausa</h2>
+    <p id="guardado"></p>
+    <button id="seguir" class="boton">Seguir</button>
+    <button id="cero-pausa" class="boton flojo">Empezar de cero</button>
+    <div id="calidad" role="group" aria-labelledby="calidad-titulo" aria-describedby="calidad-nota">
+      <h3 id="calidad-titulo">Calidad de la imagen</h3>
+      <button id="calidad-alta" class="boton flojo">Alta</button><button id="calidad-ligera" class="boton flojo">Ligera</button>
+      <p id="calidad-nota">Ligera: sombras más sencillas y casas lejanas con menos detalle. Pruébala si el juego va a tirones.</p>
+    </div>
+  </section>
+
+  <section id="inicio">
+    <div class="caja">
+      <h1>Portonovo</h1>
+      <p id="estado">Cargando el pueblo…</p>
+      <div id="barra"><i></i></div>
+      <button id="jugar" class="boton" hidden>Jugar</button>
+      <button id="cero" class="boton flojo" hidden>Empezar de cero</button>
+      <dl>
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>andar, conducir, navegar</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>subir o bajar de coches y barcos, saludar</dd></div>
+        <div><dt><kbd>Espacio</kbd></dt><dd>saltar / freno de mano</dd></div>
+        <div><dt><kbd>Mayús</kbd></dt><dd>correr</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>mapa y viaje rápido</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>tarde, atardecer, noche</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>recolocar si te atascas</dd></div>
+        <div><dt><kbd>P</kbd></dt><dd>copiar tu posición</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>pausa</dd></div>
+      </dl>
+    </div>
+    <footer>Calles © colaboradores de OpenStreetMap (ODbL). Edificios: Dirección General del Catastro. Relieve y color del terreno: © Instituto Geográfico Nacional (CC BY 4.0).</footer>
+  </section>
+
+</body>
+</html>
