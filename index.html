@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portonovo</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316384f'/><path d='M6 19h20l-4 6H10z' fill='%23fff'/><path d='M16 5v12h-7z' fill='%23ffd23e'/><path d='M17.5 8v9H23z' fill='%23c9372c'/></svg>">
-  <script type="module" crossorigin src="./assets/index-BFxeBee6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BmTuWGnU.css">
+  <script type="module" crossorigin src="./assets/index-CZm7_xdZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DJCWvTLB.css">
 </head>
 <body>
   <canvas id="lienzo"></canvas>
@@ -16,8 +16,21 @@
     <div id="zona"><div id="calle"></div><div id="barrio"></div></div>
     <div id="velocimetro" hidden><b>0</b><span>km/h</span></div>
     <div id="accion" hidden></div>
-    <div id="aviso" hidden></div>
     <div id="fps" hidden></div>
+    <div id="dolor"></div>
+    <div id="guia" hidden><svg id="guia-flecha" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 34H42V60H22V34H8Z"/></svg><b id="guia-m"></b></div>
+    <div id="aviso" hidden></div>
+    <div id="dinero" hidden><b id="d-euros"></b><span id="d-cosas"></span></div>
+    <div id="mision" hidden>
+      <div id="m-que"></div>
+      <dl><div><dt>Vida</dt><dd class="tubo"><i id="m-vida"></i></dd></div><div><dt>Furgoneta</dt><dd class="tubo"><i id="m-coche"></i></dd></div></dl>
+    </div>
+    <div id="dialogo" hidden><b id="d-quien"></b><span id="d-texto"></span></div>
+    <div id="corte" hidden><span id="corte-texto"></span></div>
+    <div id="mision-fin" hidden>
+      <h2 id="mf-titulo"></h2><p id="mf-nota"></p>
+      <p class="teclas"><kbd>E</kbd> <span id="mf-e"></span></p><p><kbd>X</kbd> Seguir por el pueblo</p>
+    </div>
   </div>
 
   <section id="mapa" hidden>
@@ -37,7 +50,7 @@
     <div id="calidad" role="group" aria-labelledby="calidad-titulo" aria-describedby="calidad-nota">
       <h3 id="calidad-titulo">Calidad de la imagen</h3>
       <button id="calidad-alta" class="boton flojo">Alta</button><button id="calidad-ligera" class="boton flojo">Ligera</button>
-      <p id="calidad-nota">Ligera: sombras más sencillas y casas lejanas con menos detalle. Pruébala si el juego va a tirones.</p>
+      <p id="calidad-nota">Ligera: sin reflejos ni resplandor, sombras más sencillas y casas lejanas con menos detalle. Pruébala si el juego va a tirones.</p>
     </div>
   </section>
 
@@ -56,6 +69,8 @@
         <div><dt><kbd>M</kbd></dt><dd>mapa y viaje rápido</dd></div>
         <div><dt><kbd>T</kbd></dt><dd>tarde, atardecer, noche</dd></div>
         <div><dt><kbd>R</kbd></dt><dd>recolocar si te atascas</dd></div>
+        <div><dt><kbd>Q</kbd><kbd>C</kbd></dt><dd>pegar (o clic) y esquivar en las peleas</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>dejar la misión</dd></div>
         <div><dt><kbd>P</kbd></dt><dd>copiar tu posición</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>pausa</dd></div>
       </dl>
