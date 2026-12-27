@@ -1,0 +1,10 @@
+Voces del juego
+===============
+Son voces sintéticas: ningún actor ha grabado estas frases y ninguna imita a una persona concreta.
+Se han hecho con sherpa-onnx (Apache 2.0) y estos modelos, cambiando el tono y la velocidad para cada personaje:
+
+- Kokoro 82M (hexgrad), voces em_alex, em_santa y ef_dora. Licencia Apache 2.0.
+- Piper es_ES-sharvard-medium. Datos: Sharvard Corpus, Universidad de Edimburgo (datashare.ed.ac.uk/handle/10283/574). Licencia CC BY 3.0.
+- Piper es_ES-davefx-medium. Datos: NabuCasa voice-datasets. Licencia CC0.
+- Piper es_MX-claude-high. Licencia Apache 2.0.
+- Piper es_MX-ald-medium. Licencia Unlicense.
