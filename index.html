@@ -5,31 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portonovo</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316384f'/><path d='M6 19h20l-4 6H10z' fill='%23fff'/><path d='M16 5v12h-7z' fill='%23ffd23e'/><path d='M17.5 8v9H23z' fill='%23c9372c'/></svg>">
-  <script type="module" crossorigin src="./assets/index-BJ4ryAfB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BfECu47v.css">
+  <meta name="description" content="Juego de mundo abierto en el navegador: una historia inventada de crimen en un Portonovo hecho calle a calle.">
+  <meta name="theme-color" content="#0b1a24">
+  <link rel="preload" href="./letras/sofia-estrecha.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-BjwNhyWH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DOsgVOfI.css">
 </head>
 <body>
   <canvas id="lienzo"></canvas>
 
   <div id="hud" hidden>
-    <canvas id="minimapa" width="400" height="400"></canvas>
-    <div id="zona"><div id="calle"></div><div id="barrio"></div></div>
-    <div id="velocimetro" hidden><b>0</b><span>km/h</span></div>
+    <div id="mision" hidden>
+      <small id="m-mision"></small><div id="m-que"></div><div id="m-nota"></div>
+      <dl><div id="m-suyo"><dt id="m-nombre">Furgoneta</dt><dd class="tubo"><i id="m-coche"></i></dd></div><div id="m-otra"><dt id="m-otra-n"></dt><dd class="tubo"><i id="m-otra-v"></i></dd></div></dl>
+    </div>
+    <div id="tuyo">
+      <div id="busca" hidden><div></div><span id="b-txt"></span></div>
+      <div id="dinero" hidden><b id="d-euros"></b><span id="d-cosas"></span><span id="d-pista"><kbd>I</kbd> tus cosas <kbd>Z</kbd> móvil</span></div>
+      <div id="movil-avisos" hidden></div>
+      <div id="arma" hidden><b id="a-nombre"></b><span id="a-balas"></span></div>
+      <div id="colocon" hidden><b id="colocon-n"></b><div class="tubo"><i id="colocon-t"></i></div></div>
+    </div>
+    <div id="radar">
+      <canvas id="minimapa" width="600" height="380"></canvas>
+      <div id="cuerpo"><div class="tubo"><i id="a-vida"></i></div><div class="tubo azul"><i id="a-chaleco"></i></div><div class="tubo guardia"><i id="a-guardia"></i></div></div>
+    </div>
+    <div id="radio" hidden><b id="ra-emisora"></b> <span id="ra-tema"></span><p id="ra-frase"></p><p id="ra-tecla"><kbd>O</kbd> otra emisora</p></div>
+    <div id="lugar">
+      <div id="velocimetro" hidden><b>0</b><span>km/h</span><em id="v-nombre"></em></div>
+      <div id="zona"><div id="calle"></div><p><span id="barrio"></span><span id="hora"></span></p></div>
+    </div>
+    <div id="pistas" hidden></div>
     <div id="accion" hidden></div>
     <div id="fps" hidden></div>
     <div id="dolor"></div>
-    <div id="guia" hidden><svg id="guia-flecha" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 34H42V60H22V34H8Z"/></svg><b id="guia-m"></b></div>
+    <div id="guia" hidden><svg id="guia-flecha" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 57 53 32 42 7 53Z"/></svg><b id="guia-m"></b></div>
     <div id="aviso" hidden></div>
-    <div id="dinero" hidden><b id="d-euros"></b><span id="d-cosas"></span></div>
-    <div id="arma" hidden><b id="a-nombre"></b><span id="a-balas"></span><div class="tubo"><i id="a-vida"></i></div><div class="tubo azul"><i id="a-chaleco"></i></div></div>
-    <div id="busca" hidden><div></div><span id="b-txt"></span></div>
+    <div id="rueda" hidden><svg viewBox="-200 -200 400 400" aria-hidden="true"></svg><div><b id="r-nombre"></b><span id="r-balas"></span><i id="r-nota"></i></div></div>
     <div id="mira" hidden></div>
     <div id="visor" hidden><i></i><i></i><i></i><i></i><b id="visor-n"></b><span id="visor-zoom"></span><span id="visor-pista"></span><span id="visor-que"></span><div id="visor-flash"></div></div>
-    <div id="mision" hidden>
-      <div id="m-que"></div>
-      <dl><div><dt>Vida</dt><dd class="tubo"><i id="m-vida"></i></dd></div><div><dt id="m-nombre">Furgoneta</dt><dd class="tubo"><i id="m-coche"></i></dd></div><div id="m-otra"><dt id="m-otra-n"></dt><dd class="tubo"><i id="m-otra-v"></i></dd></div></dl>
-    </div>
-    <div id="dialogo" hidden><i id="d-cara"></i><div><p><b id="d-quien"></b><em id="d-donde"></em></p><span id="d-texto"></span></div><small>Intro: pasar</small></div>
+    <div id="movil-alberto" hidden><header><span id="mv-hora"></span><span id="mv-tiempo"></span></header><div id="mv-cuerpo"></div><p id="mv-teclas"></p></div>
+    <div id="camara" hidden><i></i><i></i><i></i><i></i><div id="cam-foto" hidden><canvas id="cam-revelada" width="1600" height="900"></canvas><p id="cam-reto"></p></div><p id="cam-modo"></p><p id="cam-teclas"></p><div id="cam-flash"></div></div>
+    <div id="titulos" hidden><b></b><span></span></div>
+    <div id="dialogo" hidden><i id="d-cara"></i><div><p><b id="d-quien"></b><em id="d-rol"></em><em id="d-donde"></em></p><span id="d-texto"></span></div><small><kbd>Intro</kbd> pasar</small></div>
     <div id="menu" hidden>
       <h2 id="menu-titulo"></h2><p id="menu-sub"></p>
       <div id="menu-lista"></div>
@@ -41,66 +59,77 @@
     </div>
     <div id="corte" hidden><span id="corte-texto"></span></div>
     <div id="mision-fin" hidden>
-      <h2 id="mf-titulo"></h2><p id="mf-nota"></p>
-      <p class="teclas"><kbd>E</kbd> <span id="mf-e"></span></p><p><kbd>X</kbd> Seguir por el pueblo</p>
+      <small id="mf-clase"></small><h2 id="mf-titulo"></h2><p id="mf-nota"></p><dl id="mf-datos"></dl>
+      <div class="teclas"><p><kbd>E</kbd> <span id="mf-e"></span></p><p><kbd>X</kbd> Pasear por el pueblo</p><p><kbd>R</kbd> <span id="mf-r">Repetirla desde el principio</span></p></div>
     </div>
   </div>
 
   <section id="mapa" hidden>
     <canvas id="mapa-lienzo"></canvas>
     <aside>
-      <h2>Ir a…</h2>
-      <div id="lista-lugares"><div id="lista-misiones"></div></div>
-      <p>Haz clic en un sitio de la lista o en cualquier punto del mapa para aparecer allí. Arrastra para moverte y usa la rueda para acercarte. El verde con € son negocios y con ★, trabajos. Los iconos con borde amarillo están sin confirmar. <kbd>M</kbd> cierra el mapa.</p>
+      <h2>Mapa</h2>
+      <div id="ficha" aria-live="polite" hidden></div>
+      <div id="filtros" role="group" aria-label="Qué se ve en el mapa"></div>
+      <div id="lista-lugares"></div>
+      <p>Haz clic en un sitio o en cualquier punto para marcarlo como destino. Arrastra para moverte y usa la rueda para acercarte. <kbd>M</kbd> cierra el mapa.</p>
     </aside>
   </section>
 
   <section id="pausa" role="dialog" aria-modal="true" aria-labelledby="pausa-titulo" hidden>
-    <h2 id="pausa-titulo">Pausa</h2>
-    <p id="guardado"></p>
-    <p id="progreso"></p>
-    <button id="seguir" class="boton">Seguir</button>
-    <button id="cero-pausa" class="boton flojo">Empezar de cero</button>
-    <div id="calidad" role="group" aria-labelledby="calidad-titulo" aria-describedby="calidad-nota">
-      <h3 id="calidad-titulo">Calidad de la imagen</h3>
-      <button id="calidad-alta" class="boton flojo">Alta</button><button id="calidad-ligera" class="boton flojo">Ligera</button>
-      <p id="calidad-nota">Ligera: sin reflejos ni resplandor, sombras más sencillas y casas lejanas con menos detalle. Pruébala si el juego va a tirones.</p>
-      <h3 id="voces-titulo">Voces de los personajes</h3>
-      <button id="voces-si" class="boton flojo" aria-describedby="voces-titulo">Con voz</button><button id="voces-no" class="boton flojo" aria-describedby="voces-titulo">Solo texto</button>
+    <nav>
+      <h2 id="pausa-titulo">Pausa</h2>
+      <button id="seguir">Seguir jugando</button>
+      <button id="volver">Volver</button>
+      <button data-ver="partida">Tu partida</button>
+      <button data-ver="misiones" id="repetir">Repetir misiones</button>
+      <button data-ver="gente" id="quienes">Quién es quién</button>
+      <button data-ver="ajustes">Ajustes</button>
+      <button data-ver="controles">Controles</button>
+      <button data-ver="creditos">Créditos</button>
+      <button id="cero-pausa" class="borra">Borrar todo y empezar de cero</button>
+      <p id="guardado"></p>
+    </nav>
+    <div id="paneles">
+      <div id="p-partida"><h2>Tu partida</h2><div id="progreso"></div></div>
+      <div id="p-misiones"><h2>Repetir misiones</h2><p class="sub"></p><div class="lista"></div></div>
+      <div id="p-gente"><h2>Quién es quién</h2><p class="sub"></p><div class="lista"></div></div>
+      <div id="p-ajustes"><h2>Ajustes</h2>
+        <div class="ajuste" role="group" aria-labelledby="calidad-titulo" aria-describedby="calidad-nota"><h3 id="calidad-titulo">Calidad de la imagen</h3><div class="par"><button id="calidad-alta">Alta</button><button id="calidad-ligera">Ligera</button></div>
+          <p id="calidad-nota">Ligera: sin reflejos ni resplandor, sombras más sencillas y casas lejanas con menos detalle. Pruébala si el juego va a tirones.</p></div>
+        <div class="ajuste" role="group" aria-labelledby="voces-titulo"><h3 id="voces-titulo">Voces de los personajes</h3><div class="par"><button id="voces-si">Con voz</button><button id="voces-no">Solo texto</button></div></div>
+        <div class="ajuste" role="group" aria-labelledby="musica-titulo"><h3 id="musica-titulo">Música de fondo</h3><div class="par"><button id="musica-si">Con música</button><button id="musica-no">Sin música</button></div></div>
+      </div>
+      <div id="p-controles"><h2>Controles</h2></div>
+      <div id="p-creditos"><h2>Créditos</h2>
+        <h3>La historia</h3><p>Es ficción. Los personajes, las bandas, los delitos y los políticos son inventados. Las calles y las casas son las de verdad; lo que pasa en ellas, no.</p>
+        <h3>El pueblo</h3><p>Calles © colaboradores de OpenStreetMap (ODbL). Edificios: Dirección General del Catastro. Relieve y color del terreno: © Instituto Geográfico Nacional (CC BY 4.0).</p>
+        <h3>Voces y letra</h3><p>Las voces son sintéticas: Qwen3-TTS y voces gallegas del Proxecto Nós (Apache 2.0). Letra: Sofia Sans, de Lettersoup (OFL).</p>
+        <h3>Programa</h3><p>Dibujado con Three.js (MIT). Hecho con ayuda de inteligencia artificial.</p>
+      </div>
     </div>
   </section>
 
   <section id="inicio">
+    <div id="velo"></div>
+    <h1>Portonovo</h1>
     <div class="caja">
-      <h1>Portonovo</h1>
       <div id="movil" hidden>
         <p>Este juego se maneja con teclado: en el móvil no funciona. Ábrelo en un ordenador con este mismo enlace.</p>
         <button id="movil-copiar" class="boton">Copiar el enlace</button>
         <button id="movil-seguir" class="boton flojo">Tengo un teclado conectado</button>
       </div>
+      <nav id="entrada" hidden>
+        <button id="jugar" hidden>Jugar</button>
+        <button id="cero" hidden>Empezar de cero</button>
+        <button data-abre="ajustes">Ajustes</button>
+        <button data-abre="controles">Controles</button>
+        <button data-abre="creditos">Créditos</button>
+      </nav>
       <p id="estado">Cargando el pueblo…</p>
-      <div id="barra"><i></i></div>
-      <button id="jugar" class="boton" hidden>Jugar</button>
-      <button id="cero" class="boton flojo" hidden>Empezar de cero</button>
-      <p id="version"></p>
-      <dl>
-        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>andar, conducir, navegar</dd></div>
-        <div><dt><kbd>E</kbd></dt><dd>subir o bajar de coches y barcos, saludar</dd></div>
-        <div><dt><kbd>Espacio</kbd></dt><dd>saltar / freno de mano</dd></div>
-        <div><dt><kbd>Mayús</kbd></dt><dd>correr</dd></div>
-        <div><dt><kbd>M</kbd></dt><dd>mapa y viaje rápido</dd></div>
-        <div><dt><kbd>T</kbd></dt><dd>tarde, atardecer, noche</dd></div>
-        <div><dt><kbd>R</kbd></dt><dd>recolocar si te atascas</dd></div>
-        <div><dt><kbd>Q</kbd><kbd>C</kbd></dt><dd>pegar o disparar (o clic; al tercer golpe, patada) y esquivar. Marca amarilla: esquiva y contragolpea. Azul: se cubre, espera</dd></div>
-        <div><dt><kbd>V</kbd></dt><dd>apuntar (o botón derecho), también desde el coche con la pistola</dd></div>
-        <div><dt><kbd>Tab</kbd></dt><dd>cambiar de arma (o números del 1 al 5)</dd></div>
-        <div><dt><kbd>Intro</kbd></dt><dd>pasar una frase</dd></div>
-        <div><dt><kbd>X</kbd></dt><dd>dejar la misión o el trabajo</dd></div>
-        <div><dt><kbd>P</kbd></dt><dd>copiar tu posición</dd></div>
-        <div><dt><kbd>Esc</kbd></dt><dd>pausa</dd></div>
-      </dl>
     </div>
-    <footer>Calles © colaboradores de OpenStreetMap (ODbL). Edificios: Dirección General del Catastro. Relieve y color del terreno: © Instituto Geográfico Nacional (CC BY 4.0).</footer>
+    <aside id="ficcion"><b>Esto es ficción</b><p>El pueblo es real. Los personajes, las bandas y los delitos son inventados: ningún vecino, negocio ni autoridad hace lo que se cuenta aquí.</p><p>Hay violencia, drogas y palabrotas. No recomendado para menores de 16 años.</p></aside>
+    <footer><span id="version"></span><span>Mapa: © OpenStreetMap, Catastro e IGN</span></footer>
+    <div id="barra"><i></i></div>
   </section>
 
 </body>

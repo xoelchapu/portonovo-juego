@@ -1,0 +1,8 @@
+Cuerpos, caras, ropa, calzado y peinados
+----------------------------------------
+Hechos con los recursos de MakeHuman (http://www.makehumancommunity.org), publicados como CC0 1.0 (dominio público) en septiembre de 2020 por
+Data Collection AB, Joel Palmius y Jonas Hauquier. El peinado «mono» es de RehmanPolanski y «bob03», de Margaret Toigo, de los lotes hair01 de la
+comunidad, también CC0 1.0. Las texturas y mallas de ropa y pelo se tomaron del paquete de npm «ara3d-data», que las reparte con esa misma licencia.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/deed.es
+
+Preparados para el juego con tools/personas.py.
