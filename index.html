@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Portonovo</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316384f'/><path d='M6 19h20l-4 6H10z' fill='%23fff'/><path d='M16 5v12h-7z' fill='%23ffd23e'/><path d='M17.5 8v9H23z' fill='%23c9372c'/></svg>">
   <meta name="description" content="Juego de mundo abierto en el navegador: una historia inventada de crimen en un Portonovo hecho calle a calle.">
   <meta name="theme-color" content="#0b1a24">
   <link rel="preload" href="./letras/sofia-estrecha.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-Blc8Xhis.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DOsgVOfI.css">
+  <script type="module" crossorigin src="./assets/index-DixBAUYx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DP-28Iit.css">
 </head>
 <body>
   <canvas id="lienzo"></canvas>
@@ -22,6 +22,7 @@
     <div id="tuyo">
       <div id="busca" hidden><div></div><span id="b-txt"></span></div>
       <div id="dinero" hidden><b id="d-euros"></b><span id="d-cosas"></span><span id="d-pista"><kbd>I</kbd> tus cosas <kbd>Z</kbd> móvil</span></div>
+      <div id="on-sala" hidden><h3 id="on-titulo"></h3><small id="on-cabeza"></small><div id="on-lista"></div></div>
       <div id="movil-avisos" hidden></div>
       <div id="arma" hidden><b id="a-nombre"></b><span id="a-balas"></span></div>
       <div id="colocon" hidden><b id="colocon-n"></b><div class="tubo"><i id="colocon-t"></i></div></div>
@@ -37,7 +38,8 @@
     </div>
     <div id="pistas" hidden></div>
     <div id="accion" hidden></div>
-    <div id="fps" hidden></div>
+    <div id="fps" hidden></div><div id="grabando" hidden>Grabando</div>
+    <div id="tinta"></div>
     <div id="dolor"></div>
     <div id="guia" hidden><svg id="guia-flecha" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 57 53 32 42 7 53Z"/></svg><b id="guia-m"></b></div>
     <div id="aviso" hidden></div>
@@ -57,21 +59,30 @@
     <div id="minijuego" hidden>
       <h2 id="mj-titulo"></h2><canvas id="minijuego-lienzo" width="720" height="420"></canvas><p class="teclas" id="mj-teclas"></p>
     </div>
+    <div id="online" hidden>
+      <div id="on-abajo"><div id="on-chat" aria-live="polite"></div><input id="on-di" maxlength="90" autocomplete="off" placeholder="Escribe y pulsa Intro" hidden></div>
+      <div id="on-diana" hidden></div>
+      <div id="on-ciego" hidden><b></b><p></p></div>
+      <div id="on-final" hidden><small id="on-que"></small><h2 id="on-gana"></h2><table><thead><tr><th>Jugador</th><th></th><th>Puntos</th><th>Total</th></tr></thead><tbody id="on-tabla"></tbody></table><p id="on-vuelta"></p></div>
+      <p id="on-corte" role="status" hidden></p>
+    </div>
     <div id="corte" hidden><span id="corte-texto"></span></div>
     <div id="mision-fin" hidden>
       <small id="mf-clase"></small><h2 id="mf-titulo"></h2><p id="mf-nota"></p><dl id="mf-datos"></dl>
-      <div class="teclas"><p><kbd>E</kbd> <span id="mf-e"></span></p><p><kbd>X</kbd> Pasear por el pueblo</p><p><kbd>R</kbd> <span id="mf-r">Repetirla desde el principio</span></p></div>
+      <div class="teclas"><p><kbd>E</kbd> <span id="mf-e"></span></p><p id="mf-x"><kbd>X</kbd> Pasear por el pueblo</p><p><kbd>R</kbd> <span id="mf-r">Repetirla desde el principio</span></p><p id="mf-c" hidden><kbd>C</kbd> Retar a un amigo</p></div>
     </div>
   </div>
 
   <section id="mapa" hidden>
-    <canvas id="mapa-lienzo"></canvas>
+    <canvas id="mapa-lienzo"></canvas><div id="mapa-punto" hidden></div><div id="mapa-dedos"><button data-m="+">+</button><button data-m="-">−</button><button data-m="x">Cerrar</button></div>
     <aside>
       <h2>Mapa</h2>
       <div id="ficha" aria-live="polite" hidden></div>
       <div id="filtros" role="group" aria-label="Qué se ve en el mapa"></div>
       <div id="lista-lugares"></div>
-      <p>Haz clic en un sitio o en cualquier punto para marcarlo como destino. Arrastra para moverte y usa la rueda para acercarte. <kbd>M</kbd> cierra el mapa.</p>
+      <p class="con-raton">Haz clic en un sitio o en cualquier punto para marcarlo como destino. Arrastra para moverte y usa la rueda para acercarte. <kbd>M</kbd> cierra el mapa.</p>
+      <p class="con-mando"><kbd class="fija">Palanca</kbd> moverte <kbd class="fija">A</kbd> marcar lo del centro <kbd class="fija">Y</kbd> aparecer allí <kbd class="fija">B</kbd> cerrar</p>
+      <p class="con-dedo">Toca un sitio para marcarlo como destino. Arrastra para moverte.</p>
     </aside>
   </section>
 
@@ -80,6 +91,10 @@
       <h2 id="pausa-titulo">Pausa</h2>
       <button id="seguir">Seguir jugando</button>
       <button id="volver">Volver</button>
+      <button id="clip">Guardar vídeo de lo último</button>
+      <button id="dejar" hidden>Dejar la misión</button>
+      <button id="otra" hidden>Volver a la salida</button>
+      <button id="atasco">Estoy atascado: a la calle</button>
       <button data-ver="partida">Tu partida</button>
       <button data-ver="misiones" id="repetir">Repetir misiones</button>
       <button data-ver="gente" id="quienes">Quién es quién</button>
@@ -98,6 +113,8 @@
           <p id="calidad-nota">Ligera: sin reflejos ni resplandor, sombras más sencillas y casas lejanas con menos detalle. Pruébala si el juego va a tirones.</p></div>
         <div class="ajuste" role="group" aria-labelledby="voces-titulo"><h3 id="voces-titulo">Voces de los personajes</h3><div class="par"><button id="voces-si">Con voz</button><button id="voces-no">Solo texto</button></div></div>
         <div class="ajuste" role="group" aria-labelledby="musica-titulo"><h3 id="musica-titulo">Música de fondo</h3><div class="par"><button id="musica-si">Con música</button><button id="musica-no">Sin música</button></div></div>
+        <div class="ajuste" role="group" aria-labelledby="video-titulo"><h3 id="video-titulo">Vídeo de lo último que has hecho</h3><div class="par"><button id="video-si">Grabar siempre</button><button id="video-no">A mano</button></div> <div class="par"><button id="video-ancho">Tumbado</button><button id="video-alto">De pie</button></div>
+          <p>Grabando siempre, la tecla G guarda los últimos segundos con sonido. A mano, G empieza y G acaba. De pie es para estados y vídeos cortos. En Ligera, en el móvil o si el juego va justo, siempre es a mano.</p></div>
       </div>
       <div id="p-controles"><h2>Controles</h2></div>
       <div id="p-creditos"><h2>Créditos</h2>
@@ -114,12 +131,15 @@
     <h1>Portonovo</h1>
     <div class="caja">
       <div id="movil" hidden>
-        <p>Este juego se maneja con teclado: en el móvil no funciona. Ábrelo en un ordenador con este mismo enlace.</p>
-        <button id="movil-copiar" class="boton">Copiar el enlace</button>
-        <button id="movil-seguir" class="boton flojo">Tengo un teclado conectado</button>
+        <p>En el móvil se juega con botones en la pantalla y la imagen es más sencilla. Descarga unos 15 MB: mejor con wifi. Donde mejor va es en un ordenador, con este mismo enlace.</p>
+        <button id="movil-seguir" class="boton">Jugar aquí</button>
+        <button id="movil-copiar" class="boton flojo">Copiar el enlace para el ordenador</button>
       </div>
+      <div id="reto-llega" hidden><b id="rl-titulo"></b><p id="rl-texto"></p><button id="rl-ir" class="boton" hidden>Aceptar el reto</button></div>
       <nav id="entrada" hidden>
         <button id="jugar" hidden>Jugar</button>
+        <button id="con-amigos" hidden>Jugar con amigos</button>
+        <button id="pulpo" hidden>Pelea rápida: el pulpo</button>
         <button id="cero" hidden>Empezar de cero</button>
         <button data-abre="ajustes">Ajustes</button>
         <button data-abre="controles">Controles</button>
@@ -130,6 +150,29 @@
     <aside id="ficcion"><b>Esto es ficción</b><p>El pueblo y el Portonovo S.D. son reales. Los personajes, las bandas y los delitos son inventados: ningún vecino, club, negocio ni autoridad hace lo que se cuenta aquí.</p><p>Hay violencia, drogas y palabrotas. No recomendado para menores de 16 años.</p></aside>
     <footer><span id="version"></span><span>Mapa: © OpenStreetMap, Catastro e IGN</span></footer>
     <div id="barra"><i></i></div>
+  </section>
+
+  <section id="reto" hidden>
+    <div class="caja">
+      <h2>Reta a un amigo</h2><p id="rt-texto"></p>
+      <label for="rt-nombre">Tu nombre, para que sepa quién le reta</label><input id="rt-nombre" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Alberto">
+      <div><button id="rt-manda" class="boton">Mandar</button><button id="rt-copia" class="boton flojo">Copiar el enlace</button><button id="rt-cierra" class="boton flojo">Volver</button></div>
+      <p id="rt-aviso" role="status"></p>
+    </div>
+  </section>
+
+  <section id="amigos" class="ventana" role="dialog" aria-modal="true" aria-labelledby="am-titulo" hidden>
+    <div class="caja">
+      <h2 id="am-titulo">Jugar con amigos</h2><p id="am-texto"></p>
+      <div class="entra">
+        <label for="am-nombre">Tu nombre, el que verán los demás</label><input id="am-nombre" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Alberto">
+        <button id="am-crea" class="boton">Crear una sala</button>
+        <label for="am-codigo">¿Te han dado un código?</label><div class="linea"><input id="am-codigo" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE"><button id="am-entra" class="boton">Entrar</button></div>
+      </div>
+      <div class="invita"><button id="am-copia" class="boton">Copiar el enlace</button><button id="am-manda" class="boton">Mandar por WhatsApp</button></div>
+      <p id="am-aviso" role="status"></p>
+      <button id="am-cierra" class="boton flojo">Volver</button>
+    </div>
   </section>
 
 </body>
